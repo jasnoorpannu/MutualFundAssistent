@@ -1,0 +1,2532 @@
+[
+  {
+    "source_name": "ABB India",
+    "canonical": "ABB India",
+    "aliases": [
+      "ABB"
+    ],
+    "tickers": [
+      "ABB.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Adani Energy Solutions",
+    "canonical": "Adani Energy Solutions",
+    "aliases": [
+      "Adani Transmission"
+    ],
+    "tickers": [
+      "ADANIENSOL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant",
+      "SBI"
+    ],
+    "source_pages": [
+      3,
+      5
+    ]
+  },
+  {
+    "source_name": "Adani Enterprises",
+    "canonical": "Adani Enterprises",
+    "aliases": [
+      "Adani Ent"
+    ],
+    "tickers": [
+      "ADANIENT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant",
+      "SBI"
+    ],
+    "source_pages": [
+      3,
+      5
+    ]
+  },
+  {
+    "source_name": "Adani Green Energy",
+    "canonical": "Adani Green Energy",
+    "aliases": [
+      "Adani Green"
+    ],
+    "tickers": [
+      "ADANIGREEN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Adani Power",
+    "canonical": "Adani Power",
+    "aliases": [],
+    "tickers": [
+      "ADANIPOWER.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Aditya Birla Capital",
+    "canonical": "Aditya Birla Capital",
+    "aliases": [
+      "AB Capital"
+    ],
+    "tickers": [
+      "ABCAPITAL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Anand Rathi Wealth",
+    "canonical": "Anand Rathi Wealth",
+    "aliases": [],
+    "tickers": [
+      "ANANDRATHI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Asian Paints",
+    "canonical": "Asian Paints",
+    "aliases": [],
+    "tickers": [
+      "ASIANPAINT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "SBI"
+    ],
+    "source_pages": [
+      5
+    ]
+  },
+  {
+    "source_name": "Aster DM Healthcare",
+    "canonical": "Aster DM Healthcare",
+    "aliases": [
+      "Aster DM"
+    ],
+    "tickers": [
+      "ASTERDM.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC"
+    ],
+    "source_pages": [
+      8
+    ]
+  },
+  {
+    "source_name": "Ather Energy",
+    "canonical": "Ather Energy",
+    "aliases": [],
+    "tickers": [
+      "ATHERENERG.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "AU Small Finance Bank",
+    "canonical": "AU Small Finance Bank",
+    "aliases": [
+      "AU Bank",
+      "AU Small Finance"
+    ],
+    "tickers": [
+      "AUBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC",
+      "Invesco"
+    ],
+    "source_pages": [
+      8,
+      10
+    ]
+  },
+  {
+    "source_name": "Aurobindo Pharma",
+    "canonical": "Aurobindo Pharma",
+    "aliases": [],
+    "tickers": [
+      "AUROPHARMA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Avenue Supermarts (DMart)",
+    "canonical": "Avenue Supermarts (DMart)",
+    "aliases": [
+      "DMart",
+      "D Mart",
+      "Avenue Supermarts"
+    ],
+    "tickers": [
+      "DMART.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      7
+    ]
+  },
+  {
+    "source_name": "Axis Bank",
+    "canonical": "Axis Bank",
+    "aliases": [],
+    "tickers": [
+      "AXISBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Bajaj Finance",
+    "canonical": "Bajaj Finance",
+    "aliases": [],
+    "tickers": [
+      "BAJFINANCE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "SBI",
+      "Mirae Asset",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      5,
+      9,
+      11
+    ]
+  },
+  {
+    "source_name": "Bajaj Finserv",
+    "canonical": "Bajaj Finserv",
+    "aliases": [],
+    "tickers": [
+      "BAJAJFINSV.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan",
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      4,
+      7
+    ]
+  },
+  {
+    "source_name": "Bajaj Holdings & Investment",
+    "canonical": "Bajaj Holdings & Investment",
+    "aliases": [
+      "Bajaj Holdings",
+      "Bajaj Holdings and Investment"
+    ],
+    "tickers": [
+      "BAJAJHLDNG.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Bharat Electronics",
+    "canonical": "Bharat Electronics",
+    "aliases": [
+      "BEL"
+    ],
+    "tickers": [
+      "BEL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Nippon India",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      1,
+      2,
+      11
+    ]
+  },
+  {
+    "source_name": "Bharat Heavy Electricals",
+    "canonical": "Bharat Heavy Electricals",
+    "aliases": [
+      "BHEL"
+    ],
+    "tickers": [
+      "BHEL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Bharti Airtel",
+    "canonical": "Bharti Airtel",
+    "aliases": [
+      "Airtel"
+    ],
+    "tickers": [
+      "BHARTIARTL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Quant",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Bosch",
+    "canonical": "Bosch",
+    "aliases": [
+      "Bosch Ltd"
+    ],
+    "tickers": [
+      "BOSCHLTD.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC"
+    ],
+    "source_pages": [
+      8
+    ]
+  },
+  {
+    "source_name": "BSE",
+    "canonical": "BSE",
+    "aliases": [
+      "Bombay Stock Exchange",
+      "BSE Ltd"
+    ],
+    "tickers": [
+      "BSE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Invesco"
+    ],
+    "source_pages": [
+      1,
+      10
+    ]
+  },
+  {
+    "source_name": "Capri Global Capital",
+    "canonical": "Capri Global Capital",
+    "aliases": [
+      "Capri Global"
+    ],
+    "tickers": [
+      "CGCL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Cemindia Projects",
+    "canonical": "Cemindia Projects",
+    "aliases": [],
+    "tickers": [
+      "CEMPRO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "CG Power and Industrial Solutions",
+    "canonical": "CG Power and Industrial Solutions",
+    "aliases": [
+      "CG Power"
+    ],
+    "tickers": [
+      "CGPOWER.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Cholamandalam Financial Holdings",
+    "canonical": "Cholamandalam Financial Holdings",
+    "aliases": [
+      "Chola Financial Holdings"
+    ],
+    "tickers": [
+      "CHOLAHLDNG.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Cholamandalam Investment and Finance Company",
+    "canonical": "Cholamandalam Investment and Finance Company",
+    "aliases": [
+      "Cholamandalam Investment",
+      "Chola Finance",
+      "CIFC"
+    ],
+    "tickers": [
+      "CHOLAFIN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Cipla",
+    "canonical": "Cipla",
+    "aliases": [],
+    "tickers": [
+      "CIPLA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Coal India",
+    "canonical": "Coal India",
+    "aliases": [
+      "CIL"
+    ],
+    "tickers": [
+      "COALINDIA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      2,
+      6
+    ]
+  },
+  {
+    "source_name": "Coforge",
+    "canonical": "Coforge",
+    "aliases": [
+      "NIIT Technologies"
+    ],
+    "tickers": [
+      "COFORGE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "CP Plus (Aditya Infotech)",
+    "canonical": "CP Plus (Aditya Infotech)",
+    "aliases": [
+      "CP Plus",
+      "Aditya Infotech"
+    ],
+    "tickers": [
+      "CPPLUS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Delhivery",
+    "canonical": "Delhivery",
+    "aliases": [],
+    "tickers": [
+      "DELHIVERY.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Divi's Laboratories",
+    "canonical": "Divi's Laboratories",
+    "aliases": [
+      "Divis Laboratories",
+      "Divi's Lab"
+    ],
+    "tickers": [
+      "DIVISLAB.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant",
+      "SBI",
+      "HDFC",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      3,
+      5,
+      8,
+      9
+    ]
+  },
+  {
+    "source_name": "Dixon Technologies",
+    "canonical": "Dixon Technologies",
+    "aliases": [
+      "Dixon"
+    ],
+    "tickers": [
+      "DIXON.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "DLF",
+    "canonical": "DLF",
+    "aliases": [],
+    "tickers": [
+      "DLF.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Dr. Reddy's Laboratories",
+    "canonical": "Dr. Reddy's Laboratories",
+    "aliases": [
+      "Dr Reddy's",
+      "DRL"
+    ],
+    "tickers": [
+      "DRREDDY.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      4,
+      6,
+      7
+    ]
+  },
+  {
+    "source_name": "E.I.D. Parry",
+    "canonical": "E.I.D. Parry",
+    "aliases": [
+      "EID Parry",
+      "Parry"
+    ],
+    "tickers": [
+      "EIDPARRY.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Eicher Motors",
+    "canonical": "Eicher Motors",
+    "aliases": [
+      "Royal Enfield"
+    ],
+    "tickers": [
+      "EICHERMOT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC"
+    ],
+    "source_pages": [
+      8
+    ]
+  },
+  {
+    "source_name": "Eternal",
+    "canonical": "Eternal",
+    "aliases": [
+      "Zomato",
+      "Zomato Ltd",
+      "Eternal Ltd"
+    ],
+    "tickers": [
+      "ETERNAL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Federal Bank",
+    "canonical": "Federal Bank",
+    "aliases": [],
+    "tickers": [
+      "FEDERALBNK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC",
+      "Invesco"
+    ],
+    "source_pages": [
+      8,
+      10
+    ]
+  },
+  {
+    "source_name": "Fortis Healthcare",
+    "canonical": "Fortis Healthcare",
+    "aliases": [],
+    "tickers": [
+      "FORTIS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      11
+    ]
+  },
+  {
+    "source_name": "Glenmark Pharmaceuticals",
+    "canonical": "Glenmark Pharmaceuticals",
+    "aliases": [
+      "Glenmark"
+    ],
+    "tickers": [
+      "GLENMARK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Global Health (Medanta)",
+    "canonical": "Global Health (Medanta)",
+    "aliases": [
+      "Medanta",
+      "Global Health"
+    ],
+    "tickers": [
+      "MEDANTA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Groww",
+    "canonical": "Groww",
+    "aliases": [
+      "Billionbrains Garage Ventures"
+    ],
+    "tickers": [
+      "GROWW.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "HCL Technologies",
+    "canonical": "HCL Technologies",
+    "aliases": [
+      "HCL Tech",
+      "HCLT"
+    ],
+    "tickers": [
+      "HCLTECH.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Parag Parikh (PPFAS)",
+      "HDFC"
+    ],
+    "source_pages": [
+      2,
+      6,
+      8
+    ]
+  },
+  {
+    "source_name": "HDFC Bank",
+    "canonical": "HDFC Bank",
+    "aliases": [
+      "HDFC"
+    ],
+    "tickers": [
+      "HDFCBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "HDFC Life Insurance",
+    "canonical": "HDFC Life Insurance",
+    "aliases": [
+      "HDFC Life"
+    ],
+    "tickers": [
+      "HDFCLIFE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Hero MotoCorp",
+    "canonical": "Hero MotoCorp",
+    "aliases": [
+      "Hero Motocorp",
+      "Hero"
+    ],
+    "tickers": [
+      "HEROMOTOCO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      9,
+      11
+    ]
+  },
+  {
+    "source_name": "HFCL",
+    "canonical": "HFCL",
+    "aliases": [
+      "Himachal Futuristic Communications"
+    ],
+    "tickers": [
+      "HFCL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Hindalco Industries",
+    "canonical": "Hindalco Industries",
+    "aliases": [
+      "Hindalco"
+    ],
+    "tickers": [
+      "HINDALCO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Hindustan Aeronautics",
+    "canonical": "Hindustan Aeronautics",
+    "aliases": [
+      "HAL"
+    ],
+    "tickers": [
+      "HAL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Hindustan Unilever",
+    "canonical": "Hindustan Unilever",
+    "aliases": [
+      "HUL"
+    ],
+    "tickers": [
+      "HINDUNILVR.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "SBI",
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      2,
+      5,
+      7
+    ]
+  },
+  {
+    "source_name": "Hyundai Motor India",
+    "canonical": "Hyundai Motor India",
+    "aliases": [
+      "Hyundai"
+    ],
+    "tickers": [
+      "HYUNDAI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC"
+    ],
+    "source_pages": [
+      8
+    ]
+  },
+  {
+    "source_name": "ICICI Bank",
+    "canonical": "ICICI Bank",
+    "aliases": [],
+    "tickers": [
+      "ICICIBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "ICICI Lombard General Insurance",
+    "canonical": "ICICI Lombard General Insurance",
+    "aliases": [
+      "ICICI Lombard"
+    ],
+    "tickers": [
+      "ICICIGI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "ICICI Prudential AMC",
+    "canonical": "ICICI Prudential AMC",
+    "aliases": [
+      "ICICI Prudential Asset Management"
+    ],
+    "tickers": [
+      "ICICIAMC.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Indian Energy Exchange",
+    "canonical": "Indian Energy Exchange",
+    "aliases": [
+      "IEX"
+    ],
+    "tickers": [
+      "IEX.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Indraprastha Gas",
+    "canonical": "Indraprastha Gas",
+    "aliases": [
+      "IGL"
+    ],
+    "tickers": [
+      "IGL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Indus Towers",
+    "canonical": "Indus Towers",
+    "aliases": [],
+    "tickers": [
+      "INDUSTOWER.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant",
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      3,
+      6
+    ]
+  },
+  {
+    "source_name": "IndusInd Bank",
+    "canonical": "IndusInd Bank",
+    "aliases": [],
+    "tickers": [
+      "INDUSINDBK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Infosys",
+    "canonical": "Infosys",
+    "aliases": [
+      "Infosys Technologies"
+    ],
+    "tickers": [
+      "INFY.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ]
+  },
+  {
+    "source_name": "InterGlobe Aviation (IndiGo)",
+    "canonical": "InterGlobe Aviation (IndiGo)",
+    "aliases": [
+      "IndiGo",
+      "Indigo",
+      "InterGlobe Aviation",
+      "Interglobe"
+    ],
+    "tickers": [
+      "INDIGO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      5,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "IPCA Laboratories",
+    "canonical": "IPCA Laboratories",
+    "aliases": [
+      "IPCA"
+    ],
+    "tickers": [
+      "IPCALAB.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      8,
+      11
+    ]
+  },
+  {
+    "source_name": "ITC",
+    "canonical": "ITC",
+    "aliases": [
+      "ITC Ltd",
+      "India Tobacco Company"
+    ],
+    "tickers": [
+      "ITC.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Quant",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ]
+  },
+  {
+    "source_name": "Jindal Steel",
+    "canonical": "Jindal Steel",
+    "aliases": [
+      "Jindal Steel and Power",
+      "JSPL"
+    ],
+    "tickers": [
+      "JINDALSTEL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      11
+    ]
+  },
+  {
+    "source_name": "Jio Platforms",
+    "canonical": "Jio Platforms",
+    "aliases": [
+      "Jio"
+    ],
+    "tickers": [],
+    "listing_status": "unlisted",
+    "note": "not publicly listed; no market price",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Kalyan Jewellers",
+    "canonical": "Kalyan Jewellers",
+    "aliases": [
+      "Kalyan"
+    ],
+    "tickers": [
+      "KALYANKJIL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "KEI Industries",
+    "canonical": "KEI Industries",
+    "aliases": [],
+    "tickers": [
+      "KEI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Kotak Mahindra Bank",
+    "canonical": "Kotak Mahindra Bank",
+    "aliases": [
+      "Kotak Bank",
+      "Kotak"
+    ],
+    "tickers": [
+      "KOTAKBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "source_name": "L&T Finance",
+    "canonical": "L&T Finance",
+    "aliases": [
+      "L and T Finance",
+      "LT Finance"
+    ],
+    "tickers": [
+      "LTF.NS"
+    ],
+    "listing_status": "listed",
+    "note": "PDF contained 'L&T; Finance'",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Larsen & Toubro",
+    "canonical": "Larsen & Toubro",
+    "aliases": [
+      "L&T",
+      "L and T",
+      "Larsen and Toubro"
+    ],
+    "tickers": [
+      "LT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Laurus Labs",
+    "canonical": "Laurus Labs",
+    "aliases": [],
+    "tickers": [
+      "LAURUSLABS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Lenskart Solutions",
+    "canonical": "Lenskart Solutions",
+    "aliases": [
+      "Lenskart"
+    ],
+    "tickers": [
+      "LENSKART.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "LG Electronics India",
+    "canonical": "LG Electronics India",
+    "aliases": [
+      "LG Electronics"
+    ],
+    "tickers": [
+      "LGEINDIA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Life Insurance Corporation of India",
+    "canonical": "Life Insurance Corporation of India",
+    "aliases": [
+      "LIC",
+      "LIC India"
+    ],
+    "tickers": [
+      "LICI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      7
+    ]
+  },
+  {
+    "source_name": "Lloyds Metals and Energy",
+    "canonical": "Lloyds Metals and Energy",
+    "aliases": [
+      "Lloyds Metals"
+    ],
+    "tickers": [
+      "LLOYDSME.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "LT Foods",
+    "canonical": "LT Foods",
+    "aliases": [
+      "LT Foods"
+    ],
+    "tickers": [
+      "LTFOODS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Lupin",
+    "canonical": "Lupin",
+    "aliases": [],
+    "tickers": [
+      "LUPIN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Mahanagar Gas",
+    "canonical": "Mahanagar Gas",
+    "aliases": [
+      "MGL"
+    ],
+    "tickers": [
+      "MGL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Mahindra & Mahindra",
+    "canonical": "Mahindra & Mahindra",
+    "aliases": [
+      "M and M",
+      "Mahindra",
+      "M&M"
+    ],
+    "tickers": [
+      "M&M.NS",
+      "M%26M.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      2,
+      5,
+      6,
+      7,
+      9
+    ]
+  },
+  {
+    "source_name": "Manipal Hospitals",
+    "canonical": "Manipal Hospitals",
+    "aliases": [
+      "Manipal Health"
+    ],
+    "tickers": [
+      "MANIPALHOS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Maruti Suzuki India",
+    "canonical": "Maruti Suzuki India",
+    "aliases": [
+      "Maruti Suzuki",
+      "Maruti"
+    ],
+    "tickers": [
+      "MARUTI.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ]
+  },
+  {
+    "source_name": "Max Healthcare Institute",
+    "canonical": "Max Healthcare Institute",
+    "aliases": [
+      "Max Healthcare"
+    ],
+    "tickers": [
+      "MAXHEALTH.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Meesho",
+    "canonical": "Meesho",
+    "aliases": [],
+    "tickers": [
+      "MEESHO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Invesco"
+    ],
+    "source_pages": [
+      1,
+      10
+    ]
+  },
+  {
+    "source_name": "Mphasis",
+    "canonical": "Mphasis",
+    "aliases": [],
+    "tickers": [
+      "MPHASIS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      11
+    ]
+  },
+  {
+    "source_name": "Multi Commodity Exchange of India",
+    "canonical": "Multi Commodity Exchange of India",
+    "aliases": [
+      "MCX",
+      "Multi Commodity Exchange"
+    ],
+    "tickers": [
+      "MCX.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Nippon India",
+      "Invesco"
+    ],
+    "source_pages": [
+      1,
+      2,
+      10
+    ]
+  },
+  {
+    "source_name": "NTPC",
+    "canonical": "NTPC",
+    "aliases": [
+      "National Thermal Power Corporation"
+    ],
+    "tickers": [
+      "NTPC.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "ICICI Prudential",
+      "HDFC",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      7,
+      8,
+      11
+    ]
+  },
+  {
+    "source_name": "Oil and Natural Gas Corporation",
+    "canonical": "Oil and Natural Gas Corporation",
+    "aliases": [
+      "ONGC"
+    ],
+    "tickers": [
+      "ONGC.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India"
+    ],
+    "source_pages": [
+      2
+    ]
+  },
+  {
+    "source_name": "One 97 Communications (Paytm)",
+    "canonical": "One 97 Communications (Paytm)",
+    "aliases": [
+      "Paytm",
+      "One 97 Communications"
+    ],
+    "tickers": [
+      "PAYTM.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Bandhan"
+    ],
+    "source_pages": [
+      1,
+      4
+    ]
+  },
+  {
+    "source_name": "Persistent Systems",
+    "canonical": "Persistent Systems",
+    "aliases": [
+      "Persistent"
+    ],
+    "tickers": [
+      "PERSISTENT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Petronet LNG",
+    "canonical": "Petronet LNG",
+    "aliases": [
+      "Petronet"
+    ],
+    "tickers": [
+      "PETRONET.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  },
+  {
+    "source_name": "Piramal Finance",
+    "canonical": "Piramal Finance",
+    "aliases": [
+      "Piramal Finance Ltd"
+    ],
+    "tickers": [
+      "PIRAMALFIN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Power Finance Corporation",
+    "canonical": "Power Finance Corporation",
+    "aliases": [
+      "PFC"
+    ],
+    "tickers": [
+      "PFC.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Power Grid Corporation of India",
+    "canonical": "Power Grid Corporation of India",
+    "aliases": [
+      "Power Grid",
+      "PGCIL"
+    ],
+    "tickers": [
+      "POWERGRID.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      2,
+      6
+    ]
+  },
+  {
+    "source_name": "Premier Energies",
+    "canonical": "Premier Energies",
+    "aliases": [],
+    "tickers": [
+      "PREMIERENE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Quant"
+    ],
+    "source_pages": [
+      1,
+      3
+    ]
+  },
+  {
+    "source_name": "Prestige Estates Projects",
+    "canonical": "Prestige Estates Projects",
+    "aliases": [
+      "Prestige Estates"
+    ],
+    "tickers": [
+      "PRESTIGE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "PTC Industries",
+    "canonical": "PTC Industries",
+    "aliases": [
+      "PTC"
+    ],
+    "tickers": [
+      "PTCIL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "RBL Bank",
+    "canonical": "RBL Bank",
+    "aliases": [
+      "Ratnakar Bank"
+    ],
+    "tickers": [
+      "RBLBANK.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Reliance Industries",
+    "canonical": "Reliance Industries",
+    "aliases": [
+      "Reliance",
+      "RIL"
+    ],
+    "tickers": [
+      "RELIANCE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Sai Life Sciences",
+    "canonical": "Sai Life Sciences",
+    "aliases": [],
+    "tickers": [
+      "SAILIFE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Invesco"
+    ],
+    "source_pages": [
+      10
+    ]
+  },
+  {
+    "source_name": "Samvardhana Motherson International",
+    "canonical": "Samvardhana Motherson International",
+    "aliases": [
+      "Motherson",
+      "Samvardhana Motherson"
+    ],
+    "tickers": [
+      "MOTHERSON.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Nippon India",
+      "Quant"
+    ],
+    "source_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "source_name": "SBI Life Insurance",
+    "canonical": "SBI Life Insurance",
+    "aliases": [
+      "SBI Life"
+    ],
+    "tickers": [
+      "SBILIFE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "source_name": "Shriram Finance",
+    "canonical": "Shriram Finance",
+    "aliases": [
+      "Shriram"
+    ],
+    "tickers": [
+      "SHRIRAMFIN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      1,
+      11
+    ]
+  },
+  {
+    "source_name": "Sobha",
+    "canonical": "Sobha",
+    "aliases": [
+      "Sobha Ltd"
+    ],
+    "tickers": [
+      "SOBHA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Bandhan"
+    ],
+    "source_pages": [
+      4
+    ]
+  },
+  {
+    "source_name": "Solar Industries India",
+    "canonical": "Solar Industries India",
+    "aliases": [
+      "Solar Industries"
+    ],
+    "tickers": [
+      "SOLARINDS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      1,
+      11
+    ]
+  },
+  {
+    "source_name": "Sona BLW Precision Forgings",
+    "canonical": "Sona BLW Precision Forgings",
+    "aliases": [
+      "Sona BLW",
+      "Sona Comstar"
+    ],
+    "tickers": [
+      "SONACOMS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "SRF",
+    "canonical": "SRF",
+    "aliases": [
+      "SRF Ltd"
+    ],
+    "tickers": [
+      "SRF.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      11
+    ]
+  },
+  {
+    "source_name": "State Bank of India",
+    "canonical": "State Bank of India",
+    "aliases": [
+      "SBI",
+      "State Bank"
+    ],
+    "tickers": [
+      "SBIN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Invesco",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "source_name": "Steel Authority of India",
+    "canonical": "Steel Authority of India",
+    "aliases": [
+      "SAIL"
+    ],
+    "tickers": [
+      "SAIL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Sterlite Technologies",
+    "canonical": "Sterlite Technologies",
+    "aliases": [
+      "STL"
+    ],
+    "tickers": [
+      "STLTECH.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Sun Pharmaceutical Industries",
+    "canonical": "Sun Pharmaceutical Industries",
+    "aliases": [
+      "Sun Pharma",
+      "Sun Pharmaceutical"
+    ],
+    "tickers": [
+      "SUNPHARMA.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "ICICI Prudential",
+      "HDFC",
+      "Mirae Asset",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11
+    ]
+  },
+  {
+    "source_name": "Sun TV Network",
+    "canonical": "Sun TV Network",
+    "aliases": [
+      "Sun TV"
+    ],
+    "tickers": [
+      "SUNTV.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Tata Consultancy Services",
+    "canonical": "Tata Consultancy Services",
+    "aliases": [
+      "TCS"
+    ],
+    "tickers": [
+      "TCS.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Bandhan",
+      "SBI",
+      "Parag Parikh (PPFAS)",
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      2,
+      4,
+      5,
+      6,
+      9
+    ]
+  },
+  {
+    "source_name": "Tata Power",
+    "canonical": "Tata Power",
+    "aliases": [],
+    "tickers": [
+      "TATAPOWER.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant"
+    ],
+    "source_pages": [
+      3
+    ]
+  },
+  {
+    "source_name": "Tata Steel",
+    "canonical": "Tata Steel",
+    "aliases": [],
+    "tickers": [
+      "TATASTEEL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "SBI",
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      5,
+      7
+    ]
+  },
+  {
+    "source_name": "Tech Mahindra",
+    "canonical": "Tech Mahindra",
+    "aliases": [],
+    "tickers": [
+      "TECHM.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "SBI",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      5,
+      11
+    ]
+  },
+  {
+    "source_name": "Titan Company",
+    "canonical": "Titan Company",
+    "aliases": [
+      "Titan"
+    ],
+    "tickers": [
+      "TITAN.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "SBI"
+    ],
+    "source_pages": [
+      5
+    ]
+  },
+  {
+    "source_name": "Trent",
+    "canonical": "Trent",
+    "aliases": [
+      "Trent Ltd"
+    ],
+    "tickers": [
+      "TRENT.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Nippon India",
+      "Invesco"
+    ],
+    "source_pages": [
+      2,
+      10
+    ]
+  },
+  {
+    "source_name": "TVS Motor Company",
+    "canonical": "TVS Motor Company",
+    "aliases": [
+      "TVS Motors",
+      "TVS"
+    ],
+    "tickers": [
+      "TVSMOTOR.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "ICICI Prudential"
+    ],
+    "source_pages": [
+      7
+    ]
+  },
+  {
+    "source_name": "UltraTech Cement",
+    "canonical": "UltraTech Cement",
+    "aliases": [
+      "Ultratech"
+    ],
+    "tickers": [
+      "ULTRACEMCO.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "ICICI Prudential",
+      "Kotak Mahindra"
+    ],
+    "source_pages": [
+      7,
+      11
+    ]
+  },
+  {
+    "source_name": "United Spirits",
+    "canonical": "United Spirits",
+    "aliases": [
+      "Diageo India"
+    ],
+    "tickers": [
+      "UNITDSPR.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "HDFC"
+    ],
+    "source_pages": [
+      8
+    ]
+  },
+  {
+    "source_name": "Vishal Mega Mart",
+    "canonical": "Vishal Mega Mart",
+    "aliases": [
+      "Vishal Mega"
+    ],
+    "tickers": [
+      "VMM.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Mirae Asset"
+    ],
+    "source_pages": [
+      9
+    ]
+  },
+  {
+    "source_name": "Waaree Energies",
+    "canonical": "Waaree Energies",
+    "aliases": [],
+    "tickers": [
+      "WAAREEENER.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Motilal Oswal"
+    ],
+    "source_pages": [
+      1
+    ]
+  },
+  {
+    "source_name": "Zydus Lifesciences",
+    "canonical": "Zydus Lifesciences",
+    "aliases": [
+      "Cadila Healthcare",
+      "Zydus"
+    ],
+    "tickers": [
+      "ZYDUSLIFE.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Quant",
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      3,
+      6
+    ]
+  },
+  {
+    "source_name": "Zydus Wellness",
+    "canonical": "Zydus Wellness",
+    "aliases": [],
+    "tickers": [
+      "ZYDUSWELL.NS"
+    ],
+    "listing_status": "listed",
+    "note": "",
+    "fund_houses": [
+      "Parag Parikh (PPFAS)"
+    ],
+    "source_pages": [
+      6
+    ]
+  }
+]

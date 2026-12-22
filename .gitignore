@@ -1,0 +1,10 @@
+.venv/
+.env
+.chroma/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+/data/CLE Roadmap _Problem Statement - Sachin Rawat.pdf
+/data/CLE_ Tasks- Sachin Rawat.pdf

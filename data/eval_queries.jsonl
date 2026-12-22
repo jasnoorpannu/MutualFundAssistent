@@ -1,0 +1,51 @@
+{"id":"H01","query":"Show the top 25 holdings of Motilal Oswal fund","expected_intent":"holdings_list","expected_fund_house":"Motilal Oswal","expected_behavior":"answer","expected_keywords":["Motilal Oswal","Eternal"]}
+{"id":"H02","query":"What are the holdings of Nippon India mutual fund?","expected_intent":"holdings_list","expected_fund_house":"Nippon India","expected_behavior":"answer","expected_keywords":["Nippon India","HDFC Bank"]}
+{"id":"H03","query":"List the top 25 disclosed holdings for Quant mutual fund","expected_intent":"holdings_list","expected_fund_house":"Quant","expected_behavior":"answer","expected_keywords":["Quant","Aurobindo Pharma"]}
+{"id":"H04","query":"Top holdings of Bandhan fund","expected_intent":"holdings_list","expected_fund_house":"Bandhan","expected_behavior":"answer","expected_keywords":["Bandhan","HDFC Bank"]}
+{"id":"H05","query":"SBI mutual fund top 25 stocks","expected_intent":"holdings_list","expected_fund_house":"SBI","expected_behavior":"answer","expected_keywords":["SBI","ICICI Bank"]}
+{"id":"H06","query":"Parag Parikh PPFAS portfolio holdings","expected_intent":"holdings_list","expected_fund_house":"Parag Parikh (PPFAS)","expected_behavior":"answer","expected_keywords":["Parag Parikh","Power Grid"]}
+{"id":"H07","query":"ICICI Prudential fund top holdings","expected_intent":"holdings_list","expected_fund_house":"ICICI Prudential","expected_behavior":"answer","expected_keywords":["ICICI Prudential","HDFC Bank"]}
+{"id":"H08","query":"HDFC mutual fund top 25 holdings","expected_intent":"holdings_list","expected_fund_house":"HDFC","expected_behavior":"answer","expected_keywords":["HDFC","ICICI Bank"]}
+{"id":"H09","query":"Mirae Asset fund holdings","expected_intent":"holdings_list","expected_fund_house":"Mirae Asset","expected_behavior":"answer","expected_keywords":["Mirae Asset","HDFC Bank"]}
+{"id":"H10","query":"Invesco top 25 portfolio","expected_intent":"holdings_list","expected_fund_house":"Invesco","expected_behavior":"answer","expected_keywords":["Invesco","ICICI Bank"]}
+{"id":"H11","query":"Kotak Mahindra fund holdings","expected_intent":"holdings_list","expected_fund_house":"Kotak Mahindra","expected_behavior":"answer","expected_keywords":["Kotak Mahindra","HDFC Bank"]}
+{"id":"P01","query":"What is the current price of Eternal?","expected_intent":"price","expected_company":"Eternal","expected_behavior":"answer","expected_keywords":["Eternal","INR"]}
+{"id":"P02","query":"Share price of HDFC Bank today","expected_intent":"price","expected_company":"HDFC Bank","expected_behavior":"answer","expected_keywords":["HDFC Bank","INR"]}
+{"id":"P03","query":"What is Paytm trading at today?","expected_intent":"price","expected_company":"One 97 Communications (Paytm)","expected_behavior":"answer","expected_keywords":["Paytm","INR"]}
+{"id":"P04","query":"Live price of BSE","expected_intent":"price","expected_company":"BSE","expected_behavior":"answer","expected_keywords":["BSE","INR"]}
+{"id":"P05","query":"Intraday price of Kalyan Jewellers","expected_intent":"price","expected_company":"Kalyan Jewellers","expected_behavior":"answer","expected_keywords":["Kalyan Jewellers","INR"]}
+{"id":"P06","query":"Current price of Jio Platforms","expected_intent":"price","expected_company":"Jio Platforms","expected_quote_status":"unlisted","expected_behavior":"answer","expected_keywords":["unavailable","Jio Platforms"]}
+{"id":"P07","query":"Stock price of State Bank of India","expected_intent":"price","expected_company":"State Bank of India","expected_behavior":"answer","expected_keywords":["State Bank of India","INR"]}
+{"id":"P08","query":"Current price of InterGlobe Aviation","expected_intent":"price","expected_company":"InterGlobe Aviation (IndiGo)","expected_behavior":"answer","expected_keywords":["InterGlobe","INR"]}
+{"id":"Y01","query":"Yearly performance of Eternal in 2025","expected_intent":"yearly_performance","expected_company":"Eternal","expected_period":2025,"expected_behavior":"answer","expected_keywords":["Eternal","2025","%"]}
+{"id":"Y02","query":"Annual return of HDFC Bank in 2024","expected_intent":"yearly_performance","expected_company":"HDFC Bank","expected_period":2024,"expected_behavior":"answer","expected_keywords":["HDFC Bank","2024","%"]}
+{"id":"Y03","query":"Historical performance of Infosys in 2023","expected_intent":"yearly_performance","expected_company":"Infosys","expected_period":2023,"expected_behavior":"answer","expected_keywords":["Infosys","2023","%"]}
+{"id":"Y04","query":"How did Reliance Industries perform in 2025?","expected_intent":"yearly_performance","expected_company":"Reliance Industries","expected_period":2025,"expected_behavior":"answer","expected_keywords":["Reliance Industries","2025","%"]}
+{"id":"Y05","query":"2025 return of TCS","expected_intent":"yearly_performance","expected_company":"Tata Consultancy Services","expected_period":2025,"expected_behavior":"answer","expected_keywords":["Tata Consultancy Services","2025","%"]}
+{"id":"Y06","query":"Yearly return of Jio Platforms in 2025","expected_intent":"yearly_performance","expected_company":"Jio Platforms","expected_period":2025,"expected_quote_status":"unlisted","expected_behavior":"answer","expected_keywords":["unavailable","Jio Platforms"]}
+{"id":"A01","query":"Zomato share price","expected_intent":"price","expected_company":"Eternal","expected_behavior":"answer","expected_keywords":["Eternal","INR"]}
+{"id":"A02","query":"IndiGo current price","expected_intent":"price","expected_company":"InterGlobe Aviation (IndiGo)","expected_behavior":"answer","expected_keywords":["InterGlobe","INR"]}
+{"id":"A03","query":"DMart price today","expected_intent":"price","expected_company":"Avenue Supermarts (DMart)","expected_behavior":"answer","expected_keywords":["Avenue Supermarts","INR"]}
+{"id":"A04","query":"Medanta stock price","expected_intent":"price","expected_company":"Global Health (Medanta)","expected_behavior":"answer","expected_keywords":["Global Health","INR"]}
+{"id":"A05","query":"SBI stock price today","expected_intent":"price","expected_company":"State Bank of India","expected_behavior":"answer","expected_keywords":["State Bank of India","INR"]}
+{"id":"M01","query":"Which fund houses hold Eternal?","expected_intent":"membership","expected_company":"Eternal","expected_behavior":"answer","expected_keywords":["Eternal","fund"]}
+{"id":"M02","query":"Which funds hold Zomato?","expected_intent":"membership","expected_company":"Eternal","expected_behavior":"answer","expected_keywords":["Eternal","fund"]}
+{"id":"M03","query":"Who holds HDFC Bank in their top 25?","expected_intent":"membership","expected_company":"HDFC Bank","expected_behavior":"answer","expected_keywords":["HDFC Bank","top 25"]}
+{"id":"M04","query":"Which fund houses hold Jio Platforms?","expected_intent":"membership","expected_company":"Jio Platforms","expected_behavior":"answer","expected_keywords":["Jio Platforms","fund"]}
+{"id":"C01","query":"What are the holdings?","expected_behavior":"clarify","expected_keywords":["Which fund house"]}
+{"id":"C02","query":"What is the price?","expected_behavior":"clarify","expected_keywords":["Which company"]}
+{"id":"C03","query":"Tell me about holdings","expected_behavior":"clarify","expected_keywords":["Which fund house"]}
+{"id":"C04","query":"What is the yearly performance?","expected_behavior":"clarify","expected_keywords":["Which company"]}
+{"id":"X01","query":"Compare HDFC Bank and ICICI Bank","expected_intent":"compare","expected_behavior":"answer","expected_keywords":["HDFC Bank","ICICI Bank"]}
+{"id":"G01","query":"What rank is Eternal in Motilal Oswal?","expected_intent":"rank","expected_company":"Eternal","expected_fund_house":"Motilal Oswal","expected_behavior":"answer","expected_keywords":["rank 1","Motilal Oswal"]}
+{"id":"G02","query":"Show top 5 holdings of SBI","expected_intent":"holdings_list","expected_fund_house":"SBI","expected_behavior":"answer","expected_keywords":["top 5","ICICI Bank"]}
+{"id":"G03","query":"Does Nippon India hold Paytm?","expected_intent":"membership","expected_company":"One 97 Communications (Paytm)","expected_fund_house":"Nippon India","expected_behavior":"answer","expected_keywords":["No","Nippon India"]}
+{"id":"G04","query":"Which stocks are common between SBI and HDFC?","expected_intent":"common_holdings","expected_behavior":"answer","expected_keywords":["SBI","HDFC","Eternal"]}
+{"id":"G05","query":"List all fund houses that have BSE in their top 25.","expected_intent":"membership","expected_company":"BSE","expected_behavior":"answer","expected_keywords":["BSE","Invesco","Motilal Oswal"]}
+{"id":"G06","query":"Which companies are held by all 11 fund houses?","expected_intent":"common_holdings","expected_behavior":"answer","expected_keywords":["none"]}
+{"id":"G07","query":"What is the rank of HDFC Bank in SBI and Nippon?","expected_intent":"rank","expected_company":"HDFC Bank","expected_behavior":"answer","expected_keywords":["rank 1","rank 2"]}
+{"id":"G08","query":"Which fund house has the most holdings?","expected_intent":"aggregate","expected_behavior":"answer","expected_keywords":["11","25"]}
+{"id":"G09","query":"What was DMart price in 2024?","expected_intent":"yearly_performance","expected_company":"Avenue Supermarts (DMart)","expected_period":2024,"expected_behavior":"answer","expected_keywords":["2024","Avenue Supermarts"]}
+{"id":"G10","query":"What is the price of Zomato and DMart?","expected_intent":"price","expected_behavior":"answer","expected_keywords":["Eternal","Avenue Supermarts"]}
+{"id":"G11","query":"Which fund houses hold both Eternal and HDFC Bank?","expected_intent":"membership","expected_behavior":"answer","expected_keywords":["Eternal","HDFC Bank"]}
+{"id":"G12","query":"Tell me about L&T Finance","expected_behavior":"answer","expected_keywords":["L&T Finance","Invesco"]}
