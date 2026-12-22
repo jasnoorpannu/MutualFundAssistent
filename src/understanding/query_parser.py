@@ -98,6 +98,7 @@ class ParsedQuery:
     clarification: str | None = None
     trace: list[str] = field(default_factory=list)
     fund_name: str | None = None
+    reference_turn: int | None = None
 
 
 def _explicit_stock_price(text: str) -> bool:

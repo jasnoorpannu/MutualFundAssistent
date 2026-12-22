@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+from difflib import get_close_matches
 
 import numpy as np
 
@@ -37,6 +39,33 @@ from .rendering import (
 )
 
 
+def _scheme_holdings_request(query: str) -> ParsedQuery | None:
+    """Route explicit top-N portfolio requests before the model can collapse a scheme to its AMC."""
+    request = " ".join(query.split())
+    # The sort clause can qualify the top-N list on either side of the scheme.
+    # Remove it before extracting the scheme so it cannot become part of the name.
+    criterion = re.search(
+        r"\b(?:according to|by|based on)\s+(?:(?P<price>(?:(?:stock|share)\s+)?prices?)"
+        r"|(?:portfolio\s+)?(?:holdings?|weights?))\b", request, re.I,
+    )
+    if criterion:
+        request = (request[:criterion.start()].rstrip() + " " + request[criterion.end():].lstrip()).strip()
+    match = re.fullmatch(
+        r"(?:please\s+)?(?:(?:tell me|show me|give me|list|what (?:are|is))\s+)?(?:the\s+)?"
+        r"(?P<prices>(?:(?:latest|current)\s+)?(?:(?:stock|share)\s+)?(?:prices?|quotes?)\s+(?:of|for)\s+(?:the\s+)?)?"
+        r"top\s+(?P<count>[1-9]\d?)\s+(?:companies|stocks|equities|holdings)"
+        r"\s+(?:in|of|for|held by)\s+(?:the\s+)?(?P<scheme>[\w&().'-]+(?:\s+[\w&().'-]+)*\s+fund)\s*[.?!]?",
+        request, re.IGNORECASE,
+    )
+    if match is None:
+        return None
+    intent = "portfolio_prices" if match["prices"] else "fund_holdings"
+    if criterion and criterion["price"]:
+        intent = "portfolio_price_rank"
+    return ParsedQuery(raw=query, intent=intent, fund_name=match["scheme"], limit=int(match["count"]),
+                       trace=[f"intent={intent}", "scheme=explicit"])
+
+
 def _numeric_tokens(text: str) -> set[str]:
     """Normalise numeric tokens so 100.0 and 100.00 compare equal."""
     return {f"{float(token):.2f}" for token in re.findall(r"\d+(?:\.\d+)?", text)}
@@ -49,6 +78,27 @@ def _without_citations(text: str) -> str:
     return text
 
 
+@dataclass(frozen=True)
+class HoldingRow:
+    company: str
+    weight_pct: float
+    quote: Quote | None = None
+
+
+@dataclass(frozen=True)
+class PortfolioView:
+    scheme: str
+    as_of: str
+    citation: str
+    rows: tuple[HoldingRow, ...]
+    field: str
+
+    @classmethod
+    def from_disclosure(cls, data, rows, field):
+        return cls(data["fund_name"], data["as_of"], f"{data['source']}: {data['source_url']}",
+                   tuple(rows), field)
+
+
 @dataclass
 class Answer:
     text: str
@@ -59,6 +109,7 @@ class Answer:
     trace: list[str] = field(default_factory=list)
     mode: str = "template"
     context: ContextBundle | None = None
+    portfolio: PortfolioView | None = None
 
 
 class Answerer:
@@ -83,6 +134,10 @@ class Answerer:
         self._pending_category_choices: list[str] = []
         self._pending_fund_rank: ParsedQuery | None = None
         self._pending_dialogue: list[dict[str, str]] = []
+        self._conversation: list[dict] = []
+        # One slot per answered question, including clarifications and non-portfolio turns.
+        self._portfolio_turns: list[PortfolioView | None] = []
+        self._pending_field: str | None = None
         self.holdings_path = holdings_path or settings.holdings_path
         self.resolver = get_resolver()
         self.holdings = load_json(self.holdings_path)
@@ -241,13 +296,167 @@ class Answerer:
                     return False
         return True
 
+    def _portfolio_followup(self, query: str) -> Answer | None:
+        view = self._portfolio_turns[-1] if self._portfolio_turns else None
+        offset = re.search(r"\b(\d{1,3}|one|two|three|four|five|six)\s+(?:questions?|turns?|messages?)\s+ago\b", query, re.I)
+        if offset:
+            value = offset[1].lower()
+            back = int(value) if value.isdigit() else "one two three four five six".split().index(value) + 1
+            view = self._portfolio_turns[-back] if 0 < back <= len(self._portfolio_turns) else None
+        reference = offset or re.search(r"\b(these|those|their|them|above|listed)\b", query, re.I)
+        weights = (re.search(r"\b(weights?|allocations?)\b", query, re.I)
+                   or (re.search(r"\b(holdings?|portfolio|fund|assets?)\b", query, re.I)
+                       and re.search(r"\b(percentages?|percent)\b|%", query, re.I)))
+        prices = re.search(r"\b(prices?|quotes?)\b", query, re.I)
+        if reference and (weights or offset):
+            field = "weight" if weights else "price" if prices else self._pending_field or (
+                self._portfolio_turns[-1].field if self._portfolio_turns and self._portfolio_turns[-1] else None)
+            if not view or not field:
+                self._pending_field = field
+                msg = ("I don't have a portfolio list for that turn. Which earlier list should I use?"
+                       if not view else "Would you like the portfolio weights or stock prices for that list?")
+                return Answer(msg, ParsedQuery(raw=query, intent="unknown", needs_clarification=True,
+                                               clarification=msg))
+            if field == "weight":
+                return self._portfolio_weights(query, view)
+            return self._portfolio_prices(query, view.scheme, [row.company for row in view.rows], view)
+        if view is None:
+            return None
+        scheme, companies = view.scheme, [row.company for row in view.rows]
+        request = " ".join(query.casefold().strip(" ?.!").split())
+        request = re.sub(r"^(?:please )?(?:tell me |show me |give me |what are )?", "", request)
+        # Match intent and group reference independently of filler-word order.
+        # Only tolerate misspellings of group nouns, never fuzzy-match company identities.
+        words = re.findall(r"\w+", request)
+        group_nouns = ("companies", "stocks", "holdings", "shares")
+        fillers = set("what is are the of for in all above please latest current stock share price prices quote quotes their them these those".split())
+        counts = [int(w) for w in words if w.isdecimal() and len(w) <= 2]
+        by_reference = (bool(set(words) & {"price", "prices", "quote", "quotes"})
+                        and bool(set(words) & {"these", "those", "them", "their", "above"})
+                        and all(w in fillers or (w.isdecimal() and len(w) <= 2)
+                                or get_close_matches(w, group_nouns, n=1, cutoff=0.84) for w in words))
+        named = re.fullmatch(
+            rf"(?:the )?top (\d+) (?:companies|stocks|holdings) (?:in|of) (?:the )?{re.escape(scheme.casefold())}",
+            request,
+        )
+        if named and view.field == "price" and 0 < int(named[1]) <= len(companies):
+            companies = companies[:int(named[1])]
+        elif not by_reference:
+            return None
+        elif counts and counts != [len(companies)]:
+            return Answer(text=f"The previous list contains {len(companies)} holdings. Which ones should I price?",
+                          parsed=ParsedQuery(raw=query, intent="price", needs_clarification=True))
+        return self._portfolio_prices(query, scheme, companies, view)
+
+    def _portfolio_weights(self, query, view):
+        lines = [f"Portfolio weights in {view.scheme} as of {view.as_of} (same order as the selected list):"]
+        lines.extend(f"{i}. {row.company} — {row.weight_pct:.2f}% of the fund."
+                     for i, row in enumerate(view.rows, 1))
+        text = "\n".join(lines)
+        parsed = ParsedQuery(raw=query, intent="portfolio_weights", fund_name=view.scheme,
+                             companies=[row.company for row in view.rows])
+        return Answer(text, parsed, citations=[view.citation], context=ContextBundle([], [], facts=text),
+                      portfolio=replace(view, field="weight"), trace=["context=stored_portfolio", "field=weight_pct"])
+
+    def _portfolio_price_rank(self, parsed, data):
+        priced, missing = [], []
+        for holding in data["holdings"]:
+            company = holding["company"]
+            try:
+                record = self.stock_search.resolve(company)
+            except StockSearchError as exc:
+                missing.append(f"{company}: {exc}")
+                continue
+            quote = self.adapter.get_intraday(record)
+            if quote.usable and quote.currency == "INR" and math.isfinite(quote.value) and quote.value > 0:
+                priced.append(HoldingRow(company, holding["weight_pct"], quote))
+            else:
+                missing.append(f"{company}: no comparable INR quote")
+        priced.sort(key=lambda row: -row.quote.value)
+        leaders = priced[:parsed.limit or 1]
+        quotes = [row.quote for row in leaders]
+        scheme = data["fund_name"]
+        lines = [f"{scheme}: highest latest available INR prices per share among verified quotes "
+                 f"(portfolio disclosed {data['as_of']}).",
+                 f"Coverage: {len(priced)} priced / {len(data['holdings'])} displayed holdings; "
+                 f"total reported: {data.get('total_holdings') or 'unknown'}."]
+        lines.extend(f"{i}. {row.company} ({row.quote.ticker}) — {_format_quote(row.quote)}"
+                     for i, row in enumerate(leaders, 1))
+        if missing:
+            lines.append("Excluded from ranking: " + "; ".join(missing))
+        view = PortfolioView.from_disclosure(data, leaders, "price") if leaders else None
+        text = "\n".join(lines)
+        return Answer(text=text, parsed=parsed, quotes=quotes,
+                      citations=[f"{data['source']}: {data['source_url']}", *_make_citations([], quotes)],
+                      context=ContextBundle([], quotes, facts=text, fund_data=data), portfolio=view,
+                      trace=[*parsed.trace, "fund_holdings=available", "rank=price_per_share"])
+
+    def _portfolio_prices(self, query: str, scheme: str, companies: list[str], view: PortfolioView) -> Answer:
+        parsed = ParsedQuery(raw=query, intent="price", companies=list(companies), fund_name=scheme)
+        lines = [f"Latest available stock prices for the reported holdings of {scheme}:"]
+        quotes = []
+        rows = {row.company: row for row in view.rows}
+        displayed = []
+        for company in companies:
+            try:
+                record = self.stock_search.resolve(company)
+            except StockSearchError as exc:
+                lines.append(f"{company} — price unavailable: {exc}")
+                displayed.append(replace(rows[company], quote=None))
+                continue
+            quote = self.adapter.get_intraday(record)
+            quotes.append(quote)
+            lines.append(f"{company} ({quote.ticker or 'no ticker'}) — {_format_quote(quote)}")
+            displayed.append(replace(rows[company], quote=quote))
+        text = "\n".join(lines)
+        result_view = replace(view, rows=tuple(displayed), field="price")
+        return Answer(text=text, parsed=parsed, quotes=quotes, citations=_make_citations([], quotes),
+                      context=ContextBundle([], quotes, facts=text),
+                      trace=["context=previous_portfolio", "generation=template"], portfolio=result_view)
+
     def answer(self, query: str) -> Answer:
+        answer = self._answer_turn(query)
+        self._portfolio_turns.append(answer.portfolio)
+        del self._portfolio_turns[:-6]
+        if not answer.parsed.needs_clarification:
+            self._pending_field = None
+            if answer.portfolio:
+                self._pending_dialogue.clear()
+                self._pending_category_choices = []
+                self._pending_fund_rank = None
+        if self.interpreter is not None:
+            parsed = answer.parsed
+            companies = parsed.companies
+            if answer.portfolio:
+                companies = [row.company for row in answer.portfolio.rows]
+            elif parsed.intent == "holdings_list" and parsed.fund_house and answer.context:
+                companies = self._expected_entities(parsed)
+            self._conversation.append({
+                "question": query[:600], "answer": answer.text[:1200],
+                "fund_name": parsed.fund_name, "fund_house": parsed.fund_house,
+                "companies": list(companies[:50]) if not parsed.needs_clarification else [],
+            })
+            del self._conversation[:-6]
+        return answer
+
+    def _answer_turn(self, query: str) -> Answer:
+        followup = self._portfolio_followup(query)
+        if followup is not None:
+            return followup
+        scheme_request = _scheme_holdings_request(query)
+        view = self._portfolio_turns[-1] if self._portfolio_turns else None
+        if view and query.strip().casefold() == view.scheme.casefold():
+            scheme_request = ParsedQuery(raw=query, intent="fund_holdings", fund_name=view.scheme,
+                                         limit=len(view.rows), trace=["scheme=repeated"])
         chosen = next((choice for choice in self._pending_category_choices
                        if choice.casefold() == query.strip().casefold()), None)
         if (not chosen and self._pending_fund_rank and not self._pending_category_choices
                 and "?" not in query and 1 <= len(query.split()) <= 8):
             chosen = query.strip()
-        if chosen and self._pending_fund_rank:
+        if scheme_request is not None:
+            parsed = scheme_request
+            trace = list(parsed.trace)
+        elif chosen and self._pending_fund_rank:
             parsed = replace(self._pending_fund_rank, raw=self._pending_fund_rank.raw + "\n" + query,
                              fund_category=chosen, needs_clarification=False, clarification=None)
             trace = list(parsed.trace) + ["category=selected"]
@@ -256,8 +465,15 @@ class Answerer:
             trace = list(parsed.trace)
         else:
             try:
-                parsed = interpret_query(self.interpreter, query, self._pending_dialogue, bool(self._uploads))
+                parsed = interpret_query(self.interpreter, query, self._pending_dialogue, bool(self._uploads),
+                                         conversation=self._conversation)
                 trace = list(parsed.trace) + ["interpretation=ai"]
+                prior = self._portfolio_turns[parsed.reference_turn - 1] if parsed.reference_turn else None
+                if parsed.intent == "price" and prior:
+                    result = self._portfolio_prices(query, prior.scheme, parsed.companies, prior)
+                    result.trace = trace + ["generation=template"]
+                    self._pending_dialogue.clear()
+                    return result
             except InvalidInterpretation as exc:
                 parsed = ParsedQuery(raw=query, intent="unknown", needs_clarification=True,
                                      clarification="I couldn't interpret that question reliably. Please rephrase it.")
@@ -340,7 +556,7 @@ class Answerer:
             self._pending_fund_rank = None
             return Answer(text=text, parsed=parsed, quotes=quotes, context=bundle,
                           citations=_make_citations([], quotes), trace=trace + ["generation=template", "stock_search=used"])
-        if parsed.intent == "fund_holdings":
+        if parsed.intent in {"fund_holdings", "portfolio_prices", "portfolio_price_rank"}:
             try:
                 data = self.fund_holdings_provider.top(parsed.fund_name, parsed.limit or 1)
             except FundHoldingsError as exc:
@@ -349,17 +565,28 @@ class Answerer:
             self._pending_dialogue.clear()
             self._pending_category_choices = []
             self._pending_fund_rank = None
+            if parsed.intent == "portfolio_price_rank":
+                return self._portfolio_price_rank(parsed, data)
+            displayed = data["holdings"][:parsed.limit or 1]
+            if displayed:
+                view = PortfolioView.from_disclosure(data, (HoldingRow(item["company"], item["weight_pct"])
+                                                            for item in displayed), "weight")
+                if parsed.intent == "portfolio_prices":
+                    answer = self._portfolio_prices(query, view.scheme, [row.company for row in view.rows], view)
+                    answer.citations.insert(0, f"{data['source']}: {data['source_url']}")
+                    answer.trace = trace + ["fund_holdings=available", "generation=template"]
+                    return answer
             text = f"Largest reported stock holdings of {data['fund_name']} as of {data['as_of']}:\n"
             text += "\n".join(
                 f"{index}. {item['company']} — {item['weight_pct']:.2f}% of the fund."
-                for index, item in enumerate(data["holdings"][:parsed.limit or 1], 1)
+                for index, item in enumerate(displayed, 1)
             )
             if data.get("total_holdings") is not None and data["total_holdings"] > len(data["holdings"]):
                 text += f"\nThe source displays {len(data['holdings'])} of {data['total_holdings']} reported holdings."
             bundle = ContextBundle([], [], facts=text, fund_data=data)
             return Answer(text=text, parsed=parsed,
                           citations=[f"{data['source']}: {data['source_url']}"], context=bundle,
-                          trace=trace + ["generation=template", "fund_holdings=available"])
+                          trace=trace + ["generation=template", "fund_holdings=available"], portfolio=view)
         if parsed.intent in {"fund_rank", "fund_research"}:
             try:
                 if parsed.period is None:

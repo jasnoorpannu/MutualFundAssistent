@@ -8,6 +8,7 @@ A local-first Python CLI for researching Indian mutual funds, disclosed holdings
 - Search the October 2026 fund-house holdings snapshot and the curated company catalog.
 - Compare direct-growth funds in one category using historical NAV returns from TigZig's AMFI-derived API. The CLI can also combine fund rankings, the latest available fund portfolios and stock prices.
 - Look up a named fund's disclosed stock holdings through WealthGamma and Indian equities through Yahoo Finance. Sources and dates appear with the answer; `--context` shows the assembled evidence.
+- Ask for “prices of the top five holdings” to select by portfolio weight, or “top five companies by stock price” to sort by latest INR price per share. Price rankings cover only displayed holdings with verified quotes; they are not rankings by return or investment value.
 
 Fund-house rankings from disclosed holdings are explicitly labelled stock-return proxies, not actual fund performance. Historical returns do not predict future returns and the assistant does not provide personalized investment recommendations.
 
@@ -26,6 +27,8 @@ Start Ollama before asking questions. `OLLAMA_HOST` and `OLLAMA_MODEL` select th
 The baseline index is built when needed. To explicitly rebuild the holdings JSON, company catalog and index from the source PDF, run `python -m src.cli rebuild`; this replaces the existing generated index.
 
 ## Usage
+
+Interactive mode remembers six question/answer pairs per session. After ranking holdings by share price, ask “What percentage of the fund do these companies represent individually?” The assistant shows the disclosure weights for the displayed companies in the same order, without fetching or ranking again. “The companies you listed two questions ago” selects a specific earlier turn. Price requests refresh quotes through the market adapter. Restarting the CLI or starting a separate `ask` command creates a fresh session.
 
 ```powershell
 # Interactive: enter PDF paths at startup or press Enter to skip.
