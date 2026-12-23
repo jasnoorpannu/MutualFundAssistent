@@ -28,6 +28,8 @@ The baseline index is built when needed. To explicitly rebuild the holdings JSON
 
 ## Usage
 
+For a request such as “top 5 companies by holdings in SBI”, choose `overall` for the fund-house snapshot or enter a scheme name such as `SBI Small Cap Fund`. A new question such as “Which are the top 5 Small Cap Direct Growth Funds in 2025?” starts a category-wide comparison by calendar-year NAV return, not a continuation of the SBI lookup.
+
 Interactive mode remembers six question/answer pairs per session. After ranking holdings by share price, ask “What percentage of the fund do these companies represent individually?” The assistant shows the disclosure weights for the displayed companies in the same order, without fetching or ranking again. “The companies you listed two questions ago” selects a specific earlier turn. Price requests refresh quotes through the market adapter. Restarting the CLI or starting a separate `ask` command creates a fresh session.
 
 ```powershell

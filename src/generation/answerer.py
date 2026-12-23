@@ -22,8 +22,8 @@ from ..rag.embeddings import Embeddings
 from ..rag.knowledge_base import build_index, load_json
 from ..rag.vector_store import SearchResult, VectorStore
 from ..understanding.ai_interpreter import InvalidInterpretation, interpret_query
-from ..understanding.entity_resolver import get_resolver
-from ..understanding.query_parser import ParsedQuery, parse_query
+from ..understanding.entity_resolver import get_resolver, normalize
+from ..understanding.query_parser import ParsedQuery, _research_category, _research_period, parse_query
 from .base_context import ContextBundle
 from .fund_research import research as research_funds
 from .llm import LLMUnavailable, get_llm
@@ -39,7 +39,21 @@ from .rendering import (
 )
 
 
-def _scheme_holdings_request(query: str) -> ParsedQuery | None:
+def _calendar_rank_request(query: str) -> ParsedQuery | None:
+    """A complete category/year ranking starts a task; it never fills a holdings slot."""
+    text = normalize(query)
+    match = re.fullmatch(
+        r'(?:(?:which|what) are |(?:show|give|tell) me |list )?(?:the )?(?:top|best) ([1-9]\d?) '
+        r'((?:large|mid|small|flexi|multi)\s*cap|elss) (?:direct (?:plan )?growth )?'
+        r'(?:mutual )?funds (?:in|for) ((?:19|20)\d{2})'
+        r'(?: (?:according to|by|based on) (?:historical )?(?:nav(?: returns?)?|returns?))?', text)
+    if match and (period := _research_period(match[3])):
+        return ParsedQuery(raw=query, intent='fund_rank', fund_category=_research_category(match[2]),
+                           period=period, limit=int(match[1]), trace=['intent=fund_rank', 'period=calendar'])
+    return None
+
+
+def _scheme_holdings_request(query: str, houses: dict[str, str]) -> ParsedQuery | None:
     """Route explicit top-N portfolio requests before the model can collapse a scheme to its AMC."""
     request = " ".join(query.split())
     # The sort clause can qualify the top-N list on either side of the scheme.
@@ -54,7 +68,7 @@ def _scheme_holdings_request(query: str) -> ParsedQuery | None:
         r"(?:please\s+)?(?:(?:tell me|show me|give me|list|what (?:are|is))\s+)?(?:the\s+)?"
         r"(?P<prices>(?:(?:latest|current)\s+)?(?:(?:stock|share)\s+)?(?:prices?|quotes?)\s+(?:of|for)\s+(?:the\s+)?)?"
         r"top\s+(?P<count>[1-9]\d?)\s+(?:companies|stocks|equities|holdings)"
-        r"\s+(?:in|of|for|held by)\s+(?:the\s+)?(?P<scheme>[\w&().'-]+(?:\s+[\w&().'-]+)*\s+fund)\s*[.?!]?",
+        r"\s+(?:in|of|for|held by)\s+(?:the\s+)?(?P<scheme>[\w&()'-]+(?:\s+[\w&().'-]+)*)\s*[.?!]?",
         request, re.IGNORECASE,
     )
     if match is None:
@@ -62,7 +76,15 @@ def _scheme_holdings_request(query: str) -> ParsedQuery | None:
     intent = "portfolio_prices" if match["prices"] else "fund_holdings"
     if criterion and criterion["price"]:
         intent = "portfolio_price_rank"
-    return ParsedQuery(raw=query, intent=intent, fund_name=match["scheme"], limit=int(match["count"]),
+    name = match['scheme'].rstrip('.?!')
+    house = houses.get(normalize(name))
+    if house and intent == 'fund_holdings':
+        return ParsedQuery(raw=query, intent='holdings_list', fund_house=house, limit=int(match['count']),
+                           needs_clarification=True, trace=['scope=ambiguous'],
+                           clarification=f'Do you mean {house} overall, or a specific {house} scheme? Enter “overall” or its full scheme name.')
+    if not name.casefold().endswith(' fund'):
+        return None
+    return ParsedQuery(raw=query, intent=intent, fund_name=name, limit=int(match["count"]),
                        trace=[f"intent={intent}", "scheme=explicit"])
 
 
@@ -133,6 +155,7 @@ class Answerer:
         self.stock_search = stock_search or StockSearch()
         self._pending_category_choices: list[str] = []
         self._pending_fund_rank: ParsedQuery | None = None
+        self._pending_scope: ParsedQuery | None = None
         self._pending_dialogue: list[dict[str, str]] = []
         self._conversation: list[dict] = []
         # One slot per answered question, including clarifications and non-portfolio turns.
@@ -443,18 +466,39 @@ class Answerer:
         followup = self._portfolio_followup(query)
         if followup is not None:
             return followup
-        scheme_request = _scheme_holdings_request(query)
+        explicit = _calendar_rank_request(query) or _scheme_holdings_request(query, self.resolver.house_alias_to_name)
+        scope = self._pending_scope
+        reply = normalize(query)
+        if explicit is None and scope:
+            if reply in {'overall', 'fund house', 'the fund house', normalize(scope.fund_house) + ' overall'}:
+                explicit = replace(scope, raw=query, needs_clarification=False, clarification=None,
+                                   houses=[scope.fund_house], trace=['scope=house'])
+            elif (reply.endswith(' fund') and any(reply.startswith(alias + ' ') for alias, house in
+                    self.resolver.house_alias_to_name.items() if house == scope.fund_house)):
+                explicit = ParsedQuery(raw=query, intent='fund_holdings', fund_name=query.strip().rstrip('.?!'),
+                                       limit=scope.limit, trace=['scope=scheme'])
+        # A fresh question supplies its own subject; a short slot reply or an
+        # explicit reference ("those funds", "the previous list") keeps context.
+        standalone = (_research_category(query) and _research_period(query)
+                      and re.search(r'\bfunds\b', reply) and re.search(r'\b(?:rank|best|top|highest)\b', reply)
+                      and not re.search(r'\b(?:their|those|these|them|that|above|previous|earlier|listed|same)\b', reply))
+        if explicit is not None or standalone:
+            self._pending_dialogue.clear()
+            self._pending_fund_rank = None
+            self._pending_category_choices.clear()
+            self._pending_field = None
+        self._pending_scope = explicit if explicit and explicit.needs_clarification else None
         view = self._portfolio_turns[-1] if self._portfolio_turns else None
-        if view and query.strip().casefold() == view.scheme.casefold():
-            scheme_request = ParsedQuery(raw=query, intent="fund_holdings", fund_name=view.scheme,
+        if not explicit and view and query.strip().casefold() == view.scheme.casefold():
+            explicit = ParsedQuery(raw=query, intent="fund_holdings", fund_name=view.scheme,
                                          limit=len(view.rows), trace=["scheme=repeated"])
         chosen = next((choice for choice in self._pending_category_choices
                        if choice.casefold() == query.strip().casefold()), None)
         if (not chosen and self._pending_fund_rank and not self._pending_category_choices
                 and "?" not in query and 1 <= len(query.split()) <= 8):
             chosen = query.strip()
-        if scheme_request is not None:
-            parsed = scheme_request
+        if explicit is not None:
+            parsed = explicit
             trace = list(parsed.trace)
         elif chosen and self._pending_fund_rank:
             parsed = replace(self._pending_fund_rank, raw=self._pending_fund_rank.raw + "\n" + query,
@@ -466,7 +510,7 @@ class Answerer:
         else:
             try:
                 parsed = interpret_query(self.interpreter, query, self._pending_dialogue, bool(self._uploads),
-                                         conversation=self._conversation)
+                                         conversation=[] if standalone else self._conversation)
                 trace = list(parsed.trace) + ["interpretation=ai"]
                 prior = self._portfolio_turns[parsed.reference_turn - 1] if parsed.reference_turn else None
                 if parsed.intent == "price" and prior:
