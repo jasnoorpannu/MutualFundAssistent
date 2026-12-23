@@ -62,7 +62,7 @@ Calendar-year NAV rankings use the last available NAV on or before each year bou
 
 ## Development and demonstration package
 
-Tests are kept in the source project, separate from runtime dependencies:
+Regression tests are local-only; the pytest command below requires a local `tests/` directory. The JSONL evaluation runner is included on GitHub.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
